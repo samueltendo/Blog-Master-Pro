@@ -7,7 +7,7 @@ html
     h1 Welcome, #{user.firstName}!
     hr
     
-    //- Section to Add Blog [cite: 6]
+    //- Section to Add Blog
     h3 Create a New Blog
     form( action="/blogs/add" method="post").mb-5
       input.form-control.mb-2(name="title" placeholder="Blog Title" required)
@@ -16,7 +16,7 @@ html
       br
       button.btn.btn-secondary.mt-3(href="/register") Back to login
 
-    //- List of Blogs [cite: 7, 35]
+    //- List of Blogs 
     h3 All Blogs
     each blog in blogs
       .card.mb-3
@@ -28,12 +28,12 @@ html
           
           if user.role === 'admin'
             div.d-flex.gap-2
-              //- Approve Button [cite: 8]
+              //- Approve Button 
               if blog.approveStatus === 'pending'
                 form(method="post" action=`/blogs/edit/${blog._id}`)
                   button.btn.btn-sm.btn-warning Approve
               
-              //- Delete Button with Warning [cite: 9, 34]
+              //- Delete Button with Warning 
               form(method="post" action=`/blogs/delete/${blog._id}` onsubmit="return confirm('Are you sure you want to delete this?')")
                 button.btn.btn-sm.btn-danger Delete
 
